@@ -12,7 +12,7 @@ window.onhashchange=()=>{
  menu.selectedIndex=Math.max(0,routes.indexOf(location.hash.slice(1)));
  jump.textContent=(menu.selectedIndex<3||menu.selectedIndex===5)?'Next ad':'Jump to ad';
  f.srcdoc=pages[menu.selectedIndex]+`<script>
- if (${menu.selectedIndex===0}) {
+ if (${['feed','fyp','search'].includes(routes[menu.selectedIndex])}) {
    const list=document.querySelector('.sample').parentElement;
    const samples=list.querySelectorAll(':scope > .sample');
    samples.forEach(ad=>ad.remove());
