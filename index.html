@@ -12,6 +12,15 @@ window.onhashchange=()=>{
  menu.selectedIndex=Math.max(0,routes.indexOf(location.hash.slice(1)));
  jump.textContent=(menu.selectedIndex<3||menu.selectedIndex===5)?'Next ad':'Jump to ad';
  f.srcdoc=pages[menu.selectedIndex]+`<script>
+ if (${menu.selectedIndex===0}) {
+   const list=document.querySelector('.sample').parentElement;
+   const samples=list.querySelectorAll(':scope > .sample');
+   samples.forEach(ad=>ad.remove());
+   const cards=list.querySelectorAll(':scope > [class*="JobCardsc__JobcardContainer"]');
+   for(let n=3;n<=cards.length;n+=3){
+     cards[n-1].after(samples[(n/3-1)%samples.length].cloneNode(true));
+   }
+ }
  const ads=document.querySelectorAll('.sample,#sample');let i=0;
  function show(){ads[i].scrollIntoView({block:'center'})}
  onmessage=e=>{if(e.source!==parent)return;
